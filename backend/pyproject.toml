@@ -1,0 +1,112 @@
+[project]
+name = "comrade"
+version = "0.1.0"
+description = "Local-first Personal AI Assistant for macOS"
+readme = {text = "ComrAde local-first desktop assistant", content-type = "text/plain"}
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Akash Singh Rathaur", email = "akash@example.com"}
+]
+keywords = ["ai", "assistant", "voice", "local", "privacy", "macos"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: MacOS",
+]
+
+dependencies = [
+    # Core
+    "openai>=1.40.0",
+    "click>=8.1.0",
+    "rich>=13.0.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0",
+    "tomlkit>=0.12.0",
+    "tomli>=2.0.0; python_version < '3.11'",
+    "tomli-w>=1.0.0",
+
+    # Memory
+    # (stdlib only)
+
+    # Speech
+    "faster-whisper>=1.1.0",
+    "kokoro-onnx==0.7.0",
+    "av>=13,<17",
+    "sounddevice>=0.4.6",
+    "soundfile>=0.12.0",
+    "numpy>=1.24.0",
+
+    # Local images
+
+    "pillow>=10.0.0",
+
+
+    # Security
+    "keyring>=24.0.0",
+
+    # Engine backends
+    "requests>=2.31.0",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0.0",
+    "pre-commit>=3.0.0",
+]
+learning = [
+    "dspy>=2.4.0",
+    "gepa>=0.1.0",
+]
+vision = ["opencv-python>=4.8"]
+kokoro = ["kokoro>=0.9", "torch"]
+desktop = [
+    "pvporcupine>=3.0.0",  # Wake word
+]
+all = [
+    "comrade[dev,learning,desktop]",
+]
+
+[project.scripts]
+comrade = "comrade.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["comrade*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+lint.select = ["E", "F", "I", "W", "UP", "B", "C4", "PTH", "T20"]
+lint.ignore = ["T201", "T203"]  # Allow print and rich.console.print
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"

@@ -1,9 +1,30 @@
-openai>=2.45.0
-SpeechRecognition==3.10.3
-pyaudio==0.2.14
-openai-whisper
-pyautogui==0.9.54
-edge-tts
-ddgs
-python-dotenv
-PyQt6
+# Core
+openai>=1.40.0
+click>=8.1.0
+rich>=13.0.0
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+pyyaml>=6.0
+tomlkit>=0.12.0
+tomli>=2.0.0; python_version < "3.11"
+tomli-w>=1.0.0
+
+# Speech
+faster-whisper>=1.1.0
+av>=13,<17
+# Optional: pip install ".[kokoro]"
+sounddevice>=0.4.6
+soundfile>=0.12.0
+numpy>=1.24.0
+
+# Computer control
+pillow>=10.0.0
+
+# Security
+keyring>=24.0.0
+
+# Engine backends
+requests>=2.31.0
+openpyxl>=3.1
+
+kokoro-onnx==0.7.0
